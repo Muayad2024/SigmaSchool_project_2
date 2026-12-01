@@ -34,7 +34,7 @@ function displayBooks() {
     const listItem = document.createElement('li');
     listItem.className = 'card';
     
-    // Checkpoint 3: Display author and availability status (Converted to if/else)
+    // Checkpoint 3: Display author and availability status
     let availabilityText;
     let availabilityClass;
     
@@ -46,8 +46,20 @@ function displayBooks() {
       availabilityClass = 'tag-not-available';
     }
 
+    // 1. Create the Delete button dynamically
+    const deleteBtn = document.createElement('button');
+    deleteBtn.className = 'delete-btn';
+    deleteBtn.innerHTML = '&times;';
+    deleteBtn.title = 'Delete book';
+    deleteBtn.setAttribute('aria-label', 'Delete book');
+
+    // 2. Attach the event listener to the button
+    deleteBtn.addEventListener('click', function() {
+      deleteBook(index);
+    });
+
+    // 3. Build the rest of the card's HTML (without the delete button)
     listItem.innerHTML = `
-      <button class="delete-btn" onclick="deleteBook(${index})" title="Delete book" aria-label="Delete book">&times;</button>
       <div class="card-header">
         <h2 class="card-title">${book.title}</h2>
         <div class="header-actions">
@@ -60,7 +72,11 @@ function displayBooks() {
         <p class="availability ${availabilityClass}">${availabilityText}</p>
       </div>
     `;
+
+    // 4. Append the delete button to the list item
+    listItem.appendChild(deleteBtn);
     
+    // 5. Append the completed list item to the main list
     bookList.appendChild(listItem);
   });
 }

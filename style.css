@@ -23,14 +23,14 @@ body {
     align-items: center;
     min-height: 100vh;
 }
-
+/* This is for header ==================================*/
 .header {
-    width: 100%;
-    max-width: 1400px;
-    padding: 20px 30px;
     display: flex;
     justify-content: flex-start;
     align-items: center;
+    width: 100%;
+    max-width: 1400px;
+    padding: 20px 30px;
     border-bottom: 1px solid var(--border-color);
     background-color: var(--bg-header);
 }
@@ -44,8 +44,9 @@ body {
     color: var(--text-main);
     font-family: "Atomic Age", system-ui;
 }
+/* /This is for the header ==============================*/
 
-/* Change .hideForm to .form-section */
+/* This is for the form rows (2 rows)=================== */
 .form-section {
     width: 100%;
     max-width: 1400px;
@@ -122,7 +123,9 @@ input, select {
 input:focus, select:focus {
     border-color: var(--text-main);
 }
+/* /This is for the form rows (2 rows)=================== */
 
+/* This is for addBook button============================ */
 .add-btn {
     width: auto;
     padding: 10px 24px;
@@ -143,10 +146,12 @@ input:focus, select:focus {
     background-color: #24634a;
 }
 
-/* The <ol> styled as a Grid */
-.cards-grid {
-    list-style-type: none; /* Removes numbers */
+/* /This is for addBook button============================ */
+
+/* This is for the cards Area and the style of every card */
+.cards-grid {    
     display: grid;
+    list-style-type: none; /* Removes numbers */
     grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
     gap: 24px;
     width: 100%;
@@ -156,7 +161,7 @@ input:focus, select:focus {
     grid-auto-rows: 1fr; 
 }
 
-/* The <li> styled as a Card */
+
 .card {
     background-color: var(--bg-card);
     padding: 20px;
@@ -219,8 +224,8 @@ input:focus, select:focus {
 }
 
 .metadata {
-    margin-bottom: 16px;
     display: flex;
+    margin-bottom: 16px;
     flex-direction: column;
     gap: 8px;
 }
@@ -231,7 +236,7 @@ input:focus, select:focus {
     font-style: italic;
 }
 
-/* Availability Tags */
+
 .availability {
     font-size: 12px;
     font-weight: 700;
@@ -242,19 +247,13 @@ input:focus, select:focus {
     width: fit-content;
 }
 
-.tag-available {
+.tag-available,  .tag-not-available{
     background-color: rgba(46, 125, 94, 0.2);
     border: 1px solid var(--card-green);
     color: #6ecf9e;
 }
 
-.tag-not-available {
-    background-color: rgba(200, 50, 50, 0.1);
-    border: 1px solid #803333;
-    color: #d97a7a;
-}
 
-/* Small X delete button */
 .delete-btn {
     position: absolute;
     top: 8px;
@@ -281,7 +280,7 @@ input:focus, select:focus {
 }
 
 .delete-btn:hover {
-    background-color: #803333;
+    background-color: #eb1d1d;
     color: #fff;
 }
 
@@ -293,6 +292,7 @@ input:focus, select:focus {
     font-size: 18px;
     color: var(--text-muted);
 }
+/* This is for the cards Area and the style of every card */
 
 .footer {
     width: 100%;

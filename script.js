@@ -1,4 +1,3 @@
-// Checkpoint 1: Create a class called Book with the fields title, author, genre, and availability
 class Book {
   constructor(title, author, date, genre, available) {
     this.title = title;
@@ -9,18 +8,23 @@ class Book {
   }
 }
 
-// Checkpoint 1: Create a books array of objects and use the class for at least 3 books
+
 let books = [
   new Book("Long Walk to Freedom", "Nelson Mandela", "1994", "Biography", true),
   new Book("Man's Search for Meaning", "Viktor E. Frankl", "1946", "Non-fiction", true),
   new Book("The Da Vinci Code", "Dan Brown", "2003", "Thriller", false)
 ];
 
-// Variables
-const bookList = document.getElementById('bookList');
-const cardForm = document.getElementById('cardForm');
+// Element objects ====================================================================
+const cardForm = document.getElementById('cardForm');  // The form to add the new book
+const bookList = document.getElementById('bookList');  // This element will show the books
 
-// Checkpoint 1: Loop through books array and display each book
+// Functions ===============================================================================
+function deleteBook(index) {
+  books.splice(index, 1);
+  displayBooks();
+}
+
 function displayBooks() {
   bookList.innerHTML = '';
 
@@ -30,11 +34,9 @@ function displayBooks() {
   }
 
   books.forEach((book, index) => {
-    // Checkpoint 3: Update the ordered lists into book cards with styling
     const listItem = document.createElement('li');
     listItem.className = 'card';
     
-    // Checkpoint 3: Display author and availability status
     let availabilityText;
     let availabilityClass;
     
@@ -46,19 +48,15 @@ function displayBooks() {
       availabilityClass = 'tag-not-available';
     }
 
-    // 1. Create the Delete button dynamically
     const deleteBtn = document.createElement('button');
     deleteBtn.className = 'delete-btn';
     deleteBtn.innerHTML = '&times;';
     deleteBtn.title = 'Delete book';
     deleteBtn.setAttribute('aria-label', 'Delete book');
+    
 
-    // 2. Attach the event listener to the button
-    deleteBtn.addEventListener('click', function() {
-      deleteBook(index);
-    });
+    deleteBtn.dataset.index = index;
 
-    // 3. Build the rest of the card's HTML (without the delete button)
     listItem.innerHTML = `
       <div class="card-header">
         <h2 class="card-title">${book.title}</h2>
@@ -73,19 +71,18 @@ function displayBooks() {
       </div>
     `;
 
-    // 4. Append the delete button to the list item
+  
     listItem.appendChild(deleteBtn);
     
-    // 5. Append the completed list item to the main list
     bookList.appendChild(listItem);
   });
 }
 
-// Checkpoint 2: Add interaction to add a book
+// Event Listeners =================================================================
 cardForm.addEventListener('submit', function (e) {
-  e.preventDefault();
+  e.preventDefault();  // Prevent the page from reload after click submiting new book
 
-  // Create a new book object from the inputs
+  
   const newBook = new Book(
     document.getElementById('title').value,
     document.getElementById('author').value,
@@ -94,21 +91,21 @@ cardForm.addEventListener('submit', function (e) {
     document.getElementById('available').checked
   );
 
-  // Update the books list
+  // Push the new book to books array
   books.push(newBook);
-  
-  // Update the displayed collection
+
   displayBooks();
   
-  // Reset form
   cardForm.reset();
 });
 
-// Function to delete a book
-function deleteBook(index) {
-  books.splice(index, 1);
-  displayBooks();
-}
 
-// Run the function to display books on load
+bookList.addEventListener('click', function(e) {
+  if (e.target.classList.contains('delete-btn')) {
+    const indexToDelete = e.target.dataset.index;
+
+    deleteBook(indexToDelete);
+  }
+});
+
 displayBooks();

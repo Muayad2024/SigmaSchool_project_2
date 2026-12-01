@@ -83,10 +83,7 @@ let cardsData = [
 //================================================================
 const cardsContainer = document.getElementById('cardsContainer');
 const cardForm = document.getElementById('cardForm');
-const hideFormBtn = document.getElementById('hideFormBtn');
-const hideForm = document.getElementById('hideForm');
 const submitBtn = document.getElementById('submitBtn');
-let editingCardIndex = null;  
 //=======================================================================
 // Functions ============================================================
 //=======================================================================
@@ -110,8 +107,8 @@ function rearrangeCards() {
       ? `<span class="tag tag-available">Available</span>`
       : `<span class="tag tag-not-available">Not Available</span>`;
 
-    const displayedTags = card.tags.slice(0, 3); //strings
-    const remainingCount = card.tags.length - 3; //number
+    const displayedTags = card.tags.slice(0, 3);
+    const remainingCount = card.tags.length - 3;
 
     tagsHTML += displayedTags.map(tag => `<span class="tag">${tag}</span>`).join('');
 
@@ -125,6 +122,7 @@ function rearrangeCards() {
 
     const cardHTML = `
       <div class="card">
+        <button class="delete-btn" onclick="deleteCard(${index})" title="Delete book" aria-label="Delete book">&times;</button>
         <div class="card-header">
           <h1 class="card-title">${card.title}</h1>
           <div class="header-actions">
@@ -140,52 +138,10 @@ function rearrangeCards() {
         </div>
         ${quoteHTML}
         <div class="tags-container">${tagsHTML}</div>
-
-        <div class="options-menu" id="menu-${index}">
-          <button class="menu-toggle-btn" onclick="toggleMenu(${index}, event)">&#8942;</button>
-          <div class="dropdown">
-            <button class="dropdown-item" onclick="editCard(${index})">Edit Book</button>
-            <button class="dropdown-item delete" onclick="deleteCard(${index})">Delete</button>
-          </div>
-        </div>
       </div>
     `;
     cardsContainer.insertAdjacentHTML('beforeend', cardHTML);
   });
-}
-
-//The three dots menue
-function toggleMenu(index, event) {
-  event.stopPropagation(); // I don't want the parent (document) to listen to this event 
-  const currentMenu = document.getElementById(`menu-${index}`);
-
-  document.querySelectorAll('.options-menu').forEach(menu => {
-    if (menu !== currentMenu) menu.classList.remove('active');
-  });
-
-  currentMenu.classList.toggle('active');
-}
-
-function editCard(index) {
-  const cardToEdit = cardsData[index];
-  if (!cardToEdit) return;
-
-  document.getElementById('title').value = cardToEdit.title;
-  document.getElementById('author').value = cardToEdit.author;
-  document.getElementById('date').value = cardToEdit.date;
-  document.getElementById('type').value = cardToEdit.type;
-  document.getElementById('totalPages').value = cardToEdit.totalPages || '';
-  document.getElementById('readPages').value = cardToEdit.readPages || '';
-  document.getElementById('available').checked = cardToEdit.available;
-  document.getElementById('tags').value = cardToEdit.tags.join(', ');
-  document.getElementById('quote').value = cardToEdit.quote || '';
-
-  editingCardIndex = index;                 
-  submitBtn.textContent = 'Update Book';
-  hideForm.classList.remove('hidden');
-  hideFormBtn.textContent = `+ Close Form`;
-
-  window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
 function addBook(cardData) {
@@ -198,33 +154,9 @@ function deleteCard(index) {
   rearrangeCards();
 }
 
-function updateBook(index, newData) {
-  if (cardsData[index]) {
-    cardsData[index] = { ...cardsData[index], ...newData };
-    rearrangeCards();
-  }
-}
 //===============================================================
-//Event Handelers ===============================================
+//Event Handlers ================================================
 //===============================================================
-
-document.addEventListener('click', () => {
-  document.querySelectorAll('.options-menu').forEach(menu => {
-    menu.classList.remove('active');
-  });
-});
-
-hideFormBtn.addEventListener('click', () => {
-  const hiddenForm = hideForm.classList.toggle('hidden');
-  if (hiddenForm) {
-    hideFormBtn.textContent = `+ Add New Book`;
-    cardForm.reset();
-    editingCardIndex = null;                // ← reset flag
-    submitBtn.textContent = 'Create Book';
-  } else {
-    hideFormBtn.textContent = `+ Close Form`;
-  }
-});
 
 cardForm.addEventListener('submit', function (e) {
   e.preventDefault();
@@ -234,7 +166,7 @@ cardForm.addEventListener('submit', function (e) {
   const errorSpan = document.getElementById('pagesError');
   const readPagesInput = document.getElementById('readPages');
   const tagsInput = document.getElementById('tags').value;
-  // This is the book data for new book or editing 
+
   const cardData = {
     title: document.getElementById('title').value,
     author: document.getElementById('author').value,
@@ -256,19 +188,10 @@ cardForm.addEventListener('submit', function (e) {
     readPagesInput.classList.remove('input-error');
   }
 
-  // editingCardIndex is 0 for the first card — use !== null, not truthiness!
-  if (editingCardIndex !== null) {
-    updateBook(editingCardIndex, cardData);
-  } else {
-    addBook(cardData);
-  }
+  addBook(cardData);
 
-  // Reset UI
+  // Reset form
   cardForm.reset();
-  editingCardIndex = null;
-  submitBtn.textContent = 'Create Book';
-  hideForm.classList.add('hidden');
-  hideFormBtn.innerHTML = `+ Add New Book`;
 });
 
 rearrangeCards();

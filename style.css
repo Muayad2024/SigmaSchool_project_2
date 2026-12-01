@@ -7,10 +7,6 @@
 
     --bg-card: #2d2d2d;
     --card-green: #2e7d5e;
-
-    --tag-border: #555;
-    --tag-text: #aaa;
-    --tag-bg: transparent;
 }
 
 * {
@@ -49,11 +45,13 @@ body {
     font-family: "Atomic Age", system-ui;
 }
 
-.hideForm {
+/* Change .hideForm to .form-section */
+.form-section {
     width: 100%;
     max-width: 1400px;
     padding: 0 30px;
     background-color: var(--bg-header);
+    border-bottom: 1px solid var(--border-color);
 }
 
 .form-container {
@@ -145,7 +143,9 @@ input:focus, select:focus {
     background-color: #24634a;
 }
 
+/* The <ol> styled as a Grid */
 .cards-grid {
+    list-style-type: none; /* Removes numbers */
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
     gap: 24px;
@@ -156,6 +156,7 @@ input:focus, select:focus {
     grid-auto-rows: 1fr; 
 }
 
+/* The <li> styled as a Card */
 .card {
     background-color: var(--bg-card);
     padding: 20px;
@@ -182,7 +183,7 @@ input:focus, select:focus {
     justify-content: space-between;
     align-items: flex-start;
     margin-bottom: 12px;
-    padding-right: 24px; /* leave room for the X */
+    padding-right: 24px; /* Leave room for the X button */
 }
 
 .card-title {
@@ -230,71 +231,27 @@ input:focus, select:focus {
     font-style: italic;
 }
 
-.completion-info {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 14px;
-    font-weight: 700;
-    color: var(--text-main);
-}
-
-.completion-info .percent {
-    color: #6ecf9e;
-}
-
-.quote-container {
-    margin-top: 10px;
-    margin-bottom: 16px;
-    font-size: 13px;
-    font-style: italic;
-    color: var(--text-muted);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    width: 100%;
-    cursor: pointer;
-    transition: color 0.2s;
-}
-
-.card:hover .quote-container {
-    color: var(--text-main);
-}
-
-.quote-container:empty {
-    display: none;
-}
-
-.tags-container {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-top: auto;
-}
-
-.tag {
+/* Availability Tags */
+.availability {
     font-size: 12px;
-    color: var(--tag-text);
-    border: 1px solid var(--tag-border);
+    font-weight: 700;
     border-radius: 999px;
-    padding: 2px 10px;
+    padding: 4px 10px;
     white-space: nowrap;
-    font-weight: 400;
-    background: var(--tag-bg);
+    display: inline-block;
+    width: fit-content;
 }
 
 .tag-available {
     background-color: rgba(46, 125, 94, 0.2);
-    border-color: var(--card-green);
+    border: 1px solid var(--card-green);
     color: #6ecf9e;
-    font-weight: 700;
 }
 
 .tag-not-available {
     background-color: rgba(200, 50, 50, 0.1);
-    border-color: #803333;
+    border: 1px solid #803333;
     color: #d97a7a;
-    font-weight: 700;
 }
 
 /* Small X delete button */
@@ -335,17 +292,6 @@ input:focus, select:focus {
     padding: 40px;
     font-size: 18px;
     color: var(--text-muted);
-}
-
-.error-message {
-    color: #d9534f;
-    font-size: 12px;
-    margin-top: 4px;
-    font-weight: bold;
-}
-
-.input-error {
-    border-color: #d9534f;
 }
 
 .footer {

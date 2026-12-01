@@ -20,8 +20,10 @@
         </div>
     </header>
 
-    <div class="hideForm" id="hideForm">
-        <div class="form-container">
+    
+<div class="form-section"> 
+    <div class="form-container">
+        ...
             <form id="cardForm">
                 <div class="form-row">
                     <div class="form-group">
@@ -68,44 +70,27 @@
                             <option value="Non-fiction">Non-fiction</option>
                         </select>
                     </div>
-                    <div class="form-group">
-                        <label for="totalPages">Total Pages</label>
-                        <input type="number" id="totalPages" min="1" placeholder="e.g., 300">
-                    </div>
-                    <div class="form-group">
-                        <label for="readPages">Read Pages</label>
-                        <input type="number" id="readPages" min="0" placeholder="e.g., 150">
-                        <span id="pagesError" class="error-message" style="display: none;">Read pages cannot exceed total pages.</span>
-                    </div>
                     <div class="form-group checkbox-group">
                         <input type="checkbox" id="available">
                         <label for="available">Available in Library</label>
                     </div>
                 </div>
 
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="tags">Tags (Comma separated)</label>
-                        <input type="text" id="tags" placeholder="e.g., Adventure, Heroism, Fate">
-                    </div>
-                    <div class="form-group">
-                        <label for="quote">Best Quote</label>
-                        <input type="text" id="quote" placeholder="e.g., 'Sing to me of the man, Muse...'">
-                    </div>
-                </div>
-
-                <button type="submit" id="submitBtn" class="add-btn">Create Book</button>
+                <button type="submit" id="submitBtn" class="add-btn">Add Book</button>
             </form>
         </div>
     </div>
 
-    <div class="cards-grid" id="cardsContainer"></div>
-   <footer id="footer" class="footer">
-    <div class="footer-content">
-        <p class="footer-name">Muayad Elamin</p>
-        <p class="footer-sub">NextRead &middot; Built with HTML, CSS, JS</p>
-    </div>
-</footer>
+    <!-- Ordered List Container for the Book Cards -->
+    <ol class="cards-grid" id="bookList"></ol>
+
+    <footer id="footer" class="footer">
+        <div class="footer-content">
+            <p class="footer-name">Muayad Elamin</p>
+            <p class="footer-sub">NextRead &middot; Built with HTML, CSS, JS</p>
+        </div>
+    </footer>
+    
     <script src="script.js"></script>
 </body>
 </html>

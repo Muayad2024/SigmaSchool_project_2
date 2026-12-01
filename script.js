@@ -1,197 +1,98 @@
-let cardsData = [
-  {
-    title: "Long Walk to Freedom",
-    author: "Nelson Mandela",
-    date: "1994",
-    type: "Biography",
-    tags: ["History"],
-    available: true,
-    quote: "I have discovered the secret that after climbing a great hill, one only finds that there are many more hills to climb. I have taken a moment here to rest, to steal a view of the glorious vista that surrounds me, to look back on the distance I have come. But I can only rest for a moment, for with freedom come responsibilities, and I dare not linger, for my long walk is not ended.",
-    totalPages: 1243,
-    readPages: 1243
-  },
-  {
-    title: "The Autobiography of Benjamin Franklin",
-    author: "Benjamin Franklin",
-    date: "1706",
-    type: "Biography",
-    tags: ["History"],
-    available: true,
-    quote: "hello",
-    totalPages: 350,
-    readPages: 100
-  },
-  {
-    title: "Man's Search for Meaning",
-    author: "Viktor E. Frankl",
-    date: "1946",
-    type: "Nonfiction",
-    tags: [],
-    available: true,
-    quote: "",
-    totalPages: 165,
-    readPages: 165
-  },
-  {
-    title: "The Da Vinci Code",
-    author: "Dan Brown",
-    date: "2003",
-    type: "Fiction",
-    tags: ["Mystery"],
-    available: true,
-    quote: "",
-    totalPages: 480,
-    readPages: 480
-  },
-  {
-    title: "The Monk Who Sold His Ferrari: A Fable About Fulfilling Your Dreams and Reaching Your Destiny",
-    author: "Robin Sharma",
-    date: "1996",
-    type: "Self Help",
-    tags: [],
-    available: true,
-    quote: "",
-    totalPages: 208,
-    readPages: 208
-  },
-  {
-    title: "The Gods Themselves",
-    author: "Isaac Asimov,",
-    date: "1966 ",
-    type: "Science Fiction",
-    tags: [],
-    available: true,
-    quote: "",
-    totalPages: 288,
-    readPages: 288
-  },
-  {
-    title: "Mahatma Gandhi Autobiography: The Story Of My Experiments With Truth",
-    author: "M.K. Gandhi",
-    date: "2020",
-    type: "Biography",
-    tags: [],
-    available: true,
-    quote: "",
-    totalPages: 649,
-    readPages: 649
+// Checkpoint 1: Create a class called Book with the fields title, author, genre, and availability
+class Book {
+  constructor(title, author, date, genre, available) {
+    this.title = title;
+    this.author = author;
+    this.date = date;
+    this.genre = genre;
+    this.available = available;
   }
-];
-
-//================================================================
-// variables and objects =========================================
-//================================================================
-const cardsContainer = document.getElementById('cardsContainer');
-const cardForm = document.getElementById('cardForm');
-const submitBtn = document.getElementById('submitBtn');
-//=======================================================================
-// Functions ============================================================
-//=======================================================================
-
-function calculateCompletion(read, total) {
-  if (total <= 0) return 0;
-  const percent = Math.round((read / total) * 100);
-  return percent;
 }
 
-function rearrangeCards() {
-  cardsContainer.innerHTML = '';
-  if (cardsData.length === 0) {
-    cardsContainer.innerHTML = '<p class="empty-state">No books available. Create one above!</p>';
+// Checkpoint 1: Create a books array of objects and use the class for at least 3 books
+let books = [
+  new Book("Long Walk to Freedom", "Nelson Mandela", "1994", "Biography", true),
+  new Book("Man's Search for Meaning", "Viktor E. Frankl", "1946", "Non-fiction", true),
+  new Book("The Da Vinci Code", "Dan Brown", "2003", "Thriller", false)
+];
+
+// Variables
+const bookList = document.getElementById('bookList');
+const cardForm = document.getElementById('cardForm');
+
+// Checkpoint 1: Loop through books array and display each book
+function displayBooks() {
+  bookList.innerHTML = '';
+
+  if (books.length === 0) {
+    bookList.innerHTML = '<p class="empty-state">No books available. Create one above!</p>';
     return;
   }
 
-  cardsData.forEach((card, index) => {          
-    let tagsHTML = '';
-    tagsHTML += card.available
-      ? `<span class="tag tag-available">Available</span>`
-      : `<span class="tag tag-not-available">Not Available</span>`;
-
-    const displayedTags = card.tags.slice(0, 3);
-    const remainingCount = card.tags.length - 3;
-
-    tagsHTML += displayedTags.map(tag => `<span class="tag">${tag}</span>`).join('');
-
-    if (remainingCount > 0) {
-      tagsHTML += `<span class="tag tag-count">+${remainingCount}</span>`;
+  books.forEach((book, index) => {
+    // Checkpoint 3: Update the ordered lists into book cards with styling
+    const listItem = document.createElement('li');
+    listItem.className = 'card';
+    
+    // Checkpoint 3: Display author and availability status (Converted to if/else)
+    let availabilityText;
+    let availabilityClass;
+    
+    if (book.available) {
+      availabilityText = 'Available';
+      availabilityClass = 'tag-available';
+    } else {
+      availabilityText = 'Not Available';
+      availabilityClass = 'tag-not-available';
     }
 
-    const completionPercent = calculateCompletion(card.readPages, card.totalPages);
-    const completionText = completionPercent === 100 ? "Completed" : `Completion: ${completionPercent}%`;
-    const quoteHTML = card.quote ? `<div class="quote-container" title="${card.quote.replace(/"/g, '&quot;')}">"${card.quote}"</div>` : '';
-
-    const cardHTML = `
-      <div class="card">
-        <button class="delete-btn" onclick="deleteCard(${index})" title="Delete book" aria-label="Delete book">&times;</button>
-        <div class="card-header">
-          <h1 class="card-title">${card.title}</h1>
-          <div class="header-actions">
-            <span class="badge">${card.type}</span>
-          </div>
+    listItem.innerHTML = `
+      <button class="delete-btn" onclick="deleteBook(${index})" title="Delete book" aria-label="Delete book">&times;</button>
+      <div class="card-header">
+        <h2 class="card-title">${book.title}</h2>
+        <div class="header-actions">
+          <span class="badge">${book.genre}</span>
         </div>
-        <hr class="divider">
-        <div class="metadata">
-          <p class="author-date">${card.author} &middot; ${card.date}</p>
-          <div class="completion-info">
-            <span class="${completionPercent === 100 ? 'percent' : ''}">${completionText}</span>
-          </div>
-        </div>
-        ${quoteHTML}
-        <div class="tags-container">${tagsHTML}</div>
+      </div>
+      <hr class="divider">
+      <div class="metadata">
+        <p class="author-date">${book.author} &middot; ${book.date}</p>
+        <p class="availability ${availabilityClass}">${availabilityText}</p>
       </div>
     `;
-    cardsContainer.insertAdjacentHTML('beforeend', cardHTML);
+    
+    bookList.appendChild(listItem);
   });
 }
 
-function addBook(cardData) {
-  cardsData.push(cardData);                
-  rearrangeCards();
-}
-
-function deleteCard(index) {
-  cardsData.splice(index, 1);               
-  rearrangeCards();
-}
-
-//===============================================================
-//Event Handlers ================================================
-//===============================================================
-
+// Checkpoint 2: Add interaction to add a book
 cardForm.addEventListener('submit', function (e) {
   e.preventDefault();
 
-  const totalPages = parseInt(document.getElementById('totalPages').value) || 0;
-  const readPages = parseInt(document.getElementById('readPages').value) || 0;
-  const errorSpan = document.getElementById('pagesError');
-  const readPagesInput = document.getElementById('readPages');
-  const tagsInput = document.getElementById('tags').value;
+  // Create a new book object from the inputs
+  const newBook = new Book(
+    document.getElementById('title').value,
+    document.getElementById('author').value,
+    document.getElementById('date').value,
+    document.getElementById('type').value,
+    document.getElementById('available').checked
+  );
 
-  const cardData = {
-    title: document.getElementById('title').value,
-    author: document.getElementById('author').value,
-    date: document.getElementById('date').value,
-    type: document.getElementById('type').value,
-    tags: tagsInput.split(',').map(t => t.trim()).filter(t => t !== ''),
-    available: document.getElementById('available').checked,
-    quote: document.getElementById('quote').value,
-    totalPages: totalPages,
-    readPages: readPages
-  };
-
-  if (readPages > totalPages) {
-    errorSpan.style.display = 'block';
-    readPagesInput.classList.add('input-error');
-    return;
-  } else {
-    errorSpan.style.display = 'none';
-    readPagesInput.classList.remove('input-error');
-  }
-
-  addBook(cardData);
-
+  // Update the books list
+  books.push(newBook);
+  
+  // Update the displayed collection
+  displayBooks();
+  
   // Reset form
   cardForm.reset();
 });
 
-rearrangeCards();
+// Function to delete a book
+function deleteBook(index) {
+  books.splice(index, 1);
+  displayBooks();
+}
+
+// Run the function to display books on load
+displayBooks();

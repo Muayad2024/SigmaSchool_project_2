@@ -16,7 +16,7 @@ let books = [
 ];
 
 // Element objects ====================================================================
-const cardForm = document.getElementById('cardForm');  // The form to add the new book
+const bookForm = document.getElementById('bookForm');  // The form to add the new book
 const bookList = document.getElementById('bookList');  // This element will show the books
 
 // Functions ===============================================================================
@@ -79,7 +79,7 @@ function displayBooks() {
 }
 
 // Event Listeners =================================================================
-cardForm.addEventListener('submit', function (e) {
+bookForm.addEventListener('submit', function (e) {
   e.preventDefault();  // Prevent the page from reload after click submiting new book
 
   
@@ -96,7 +96,7 @@ cardForm.addEventListener('submit', function (e) {
 
   displayBooks();
   
-  cardForm.reset();
+  bookForm.reset();
 });
 
 

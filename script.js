@@ -1,17 +1,18 @@
 class Book {
-  constructor(title, author, date, genre, available) {
+  constructor(title, author, date, genre, available, rank) {
     this.title = title;
     this.author = author;
     this.date = date;
     this.genre = genre;
     this.available = available;
+    this.rank = rank;
   }
 }
 
 let books = [
-  new Book("Long Walk to Freedom", "Nelson Mandela", "1994", "Biography", true),
-  new Book("Man's Search for Meaning", "Viktor E. Frankl", "1946", "Non-fiction", true),
-  new Book("The Da Vinci Code", "Dan Brown", "2003", "Thriller", false)
+  new Book("Long Walk to Freedom", "Nelson Mandela", "1994", "Biography", true, 5),
+  new Book("Man's Search for Meaning", "Viktor E. Frankl", "1946", "Non-fiction", true, 4),
+  new Book("The Da Vinci Code", "Dan Brown", "2003", "Thriller", false, 3)
 ];
 
 // Element objects ====================================================================
@@ -65,10 +66,15 @@ function displayBooks() {
         <p class="author-date">${book.author} &middot; ${book.date}</p>
         <p class="availability">${availabilityText}</p>
       </div>
+        <p>The Rank of the book is ${book.rank}/5</p>
     `;
 
     listItem.appendChild(deleteBtn);
-    bookList.appendChild(listItem);
+
+    if (book.available) {
+       bookList.appendChild(listItem);
+    }
+    
   }
 }
 
@@ -81,7 +87,8 @@ bookForm.addEventListener('submit', function (e) {
     document.getElementById('author').value,
     document.getElementById('date').value,
     document.getElementById('type').value,
-    document.getElementById('available').checked
+    document.getElementById('available').checked,
+    document.getElementById('rank').value
   );
 
   // Push the new book to books array

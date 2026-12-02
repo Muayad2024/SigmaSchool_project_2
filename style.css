@@ -245,13 +245,11 @@ input:focus, select:focus {
     white-space: nowrap;
     display: inline-block;
     width: fit-content;
-}
-
-.tag-available,  .tag-not-available{
     background-color: rgba(46, 125, 94, 0.2);
     border: 1px solid var(--card-green);
     color: #6ecf9e;
 }
+
 
 
 .delete-btn {

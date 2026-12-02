@@ -8,7 +8,6 @@ class Book {
   }
 }
 
-
 let books = [
   new Book("Long Walk to Freedom", "Nelson Mandela", "1994", "Biography", true),
   new Book("Man's Search for Meaning", "Viktor E. Frankl", "1946", "Non-fiction", true),
@@ -19,7 +18,7 @@ let books = [
 const bookForm = document.getElementById('bookForm');  // The form to add the new book
 const bookList = document.getElementById('bookList');  // This element will show the books
 
-// Functions ===============================================================================
+// Functions ===========================================================================
 function deleteBook(index) {
   books.splice(index, 1);
   displayBooks();
@@ -33,29 +32,26 @@ function displayBooks() {
     return;
   }
 
-  books.forEach((book, index) => {
+  for (let i = 0; i < books.length; i++) {
+    const book = books[i];
+
     const listItem = document.createElement('li');
     listItem.className = 'card';
-    
+
     let availabilityText;
-    let availabilityClass;
-    
+
     if (book.available) {
       availabilityText = 'Available';
-      availabilityClass = 'tag-available';
     } else {
       availabilityText = 'Not Available';
-      availabilityClass = 'tag-not-available';
     }
 
     const deleteBtn = document.createElement('button');
     deleteBtn.className = 'delete-btn';
     deleteBtn.innerHTML = '&times;';
     deleteBtn.title = 'Delete book';
-    deleteBtn.setAttribute('aria-label', 'Delete book');
-    
-
-    deleteBtn.dataset.index = index;
+    // Save the index
+    deleteBtn.setAttribute('data-index', i);
 
     listItem.innerHTML = `
       <div class="card-header">
@@ -67,23 +63,20 @@ function displayBooks() {
       <hr class="divider">
       <div class="metadata">
         <p class="author-date">${book.author} &middot; ${book.date}</p>
-        <p class="availability ${availabilityClass}">${availabilityText}</p>
+        <p class="availability">${availabilityText}</p>
       </div>
     `;
 
-  
     listItem.appendChild(deleteBtn);
-    
     bookList.appendChild(listItem);
-  });
+  }
 }
 
-// Event Listeners =================================================================
+// Event Listeners ====================================================================
 bookForm.addEventListener('submit', function (e) {
-  e.preventDefault();  // Prevent the page from reload after click submiting new book
+  e.preventDefault();  // Prevent the page from reload after submitting a new book
 
-  
-  const newBook = new Book(
+  const newBookObject = new Book(
     document.getElementById('title').value,
     document.getElementById('author').value,
     document.getElementById('date').value,
@@ -92,20 +85,23 @@ bookForm.addEventListener('submit', function (e) {
   );
 
   // Push the new book to books array
-  books.push(newBook);
+  books.push(newBookObject);
 
   displayBooks();
-  
+
   bookForm.reset();
 });
 
 
-bookList.addEventListener('click', function(e) {
-  if (e.target.classList.contains('delete-btn')) {
-    const indexToDelete = e.target.dataset.index;
+bookList.addEventListener('click', function (e) {
+  // Find the delete button (works even if a child element was clicked)
+  const btn = e.target.closest('.delete-btn');
+  if (!btn) return;
 
-    deleteBook(indexToDelete);
-  }
+  // Read the index back with getAttribute and cast to a number
+  const indexToDelete = Number(btn.getAttribute('data-index'));
+
+  deleteBook(indexToDelete);
 });
 
 displayBooks();
